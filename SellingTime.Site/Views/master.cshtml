@@ -25,7 +25,7 @@
     <script src="/js/scripts.js"></script>
 </head>
 <body>
-    @await Html.PartialAsync("~/Views/Partials/header.cshtml")
+    @await Component.InvokeAsync("Header")
     @RenderBody()
     @await Html.PartialAsync("~/Views/Partials/footer.cshtml")
 </body>

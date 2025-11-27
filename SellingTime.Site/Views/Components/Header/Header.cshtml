@@ -1,0 +1,72 @@
+﻿@model SellingTime.Core.ViewModels.HeaderViewModel
+
+@{
+    var siteSettings = Model.SiteSettings;
+    if (siteSettings == null) return;
+    var titleUpper = siteSettings.TitleUpper;
+    var titleLower = siteSettings.TitleLower;
+
+    var header = Model.Header;
+    if (header == null) return;
+
+}
+
+<header>
+    <h1 class="site-heading text-center text-faded d-none d-lg-block">
+        @if (!string.IsNullOrEmpty(titleUpper))
+        {
+            <span class="site-heading-upper text-primary mb-3">
+                @Model.SiteSettings.TitleUpper
+            </span>
+        }
+        @if (!string.IsNullOrEmpty(titleLower))
+        {
+            <span class="site-heading-lower">
+                @Model.SiteSettings.TitleLower
+            </span>
+        }
+    </h1>
+</header>
+
+<nav class="navbar navbar-expand-lg navbar-dark py-lg-4" id="mainNav">
+    <div class="container">
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav mx-auto">
+                @if (header.Navigation != null)
+                {
+                    var index = 0;
+                    foreach (var block in header.Navigation)
+                    {
+                        var navElement = (NavigationItem)block.Content;
+                        if (navElement == null) return;
+
+                        var hasChildren = navElement.ChildLinks != null && navElement.ChildLinks.Any();
+                        
+                        if (hasChildren)
+                        {
+                            var idDd = $"dropdown-{index++}";
+                            <li class="nav-item dropdown px-lg-4">
+                                <a class="nav-link dropdown-toggle text-uppercase" href="@(navElement.Link?.Url ?? "#")" id="idDd" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    @navElement.Title
+                                </a>
+                                <ul class="dropdown-menu" aria-labelledby="idDd">
+
+                                    @foreach (var childBlock in navElement.ChildLinks)
+                                    {
+                                        <li><a class="dropdown-item" href="@(childBlock.Url ?? "#")">@childBlock.Name</a></li>
+                                    }
+
+                                </ul>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="nav-item px-lg-4"><a class="nav-link text-uppercase" href="@(navElement.Link?.Url ?? "#")">@navElement.Title</a></li>
+                        }
+                    }
+                }
+            </ul>
+        </div>
+    </div>
+</nav>

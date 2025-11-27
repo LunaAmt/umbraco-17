@@ -13,7 +13,15 @@
             <ul class="navbar-nav mx-auto">
                 <li class="nav-item px-lg-4"><a class="nav-link text-uppercase" href="index.html">Home</a></li>
                 <li class="nav-item px-lg-4"><a class="nav-link text-uppercase" href="about.html">About</a></li>
-                <li class="nav-item px-lg-4"><a class="nav-link text-uppercase" href="products.html">Products</a></li>
+                <li class="nav-item dropdown px-lg-4">
+                    <a class="nav-link dropdown-toggle text-uppercase" href="#" id="productsDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        Products
+                    </a>
+                    <ul class="dropdown-menu" aria-labelledby="productsDropdown">
+                        <li><a class="dropdown-item" href="/products/category1">Category 1</a></li>
+                        <li><a class="dropdown-item" href="/products/category2">Category 2</a></li>
+                    </ul>
+                </li>
                 <li class="nav-item px-lg-4"><a class="nav-link text-uppercase" href="store.html">Store</a></li>
             </ul>
         </div>
