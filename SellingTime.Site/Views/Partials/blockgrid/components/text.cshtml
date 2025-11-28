@@ -1,0 +1,18 @@
+﻿@using Umbraco.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockGridItem>
+
+@{
+    var text = (Text)Model.Content;
+    if (text == null) return;
+}
+
+<div class="col mb-3">
+    <a href="/" class="d-flex align-items-center mb-3 link-dark text-decoration-none">
+        @if (!string.IsNullOrWhiteSpace(text.TextContent))
+        {
+            <p class="text-faded">© @DateTime.Now.Year - @Html.Raw(@text.TextContent)</p>
+        }
+    </a>
+</div>
+
+

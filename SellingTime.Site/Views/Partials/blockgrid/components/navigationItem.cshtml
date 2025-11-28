@@ -1,0 +1,23 @@
+﻿@using Umbraco.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockGridItem>
+
+@{
+    var navElement = (NavigationItem)Model.Content;
+    if (navElement == null) return;
+}
+
+<div class="col mb-3">
+    @if (!string.IsNullOrWhiteSpace(navElement.Title))
+    {
+        <h5>Section</h5>
+    }
+    <ul class="nav flex-column">
+        @if (navElement.ChildLinks != null || navElement.ChildLinks.Any())
+        {
+            @foreach (var childBlock in navElement.ChildLinks)
+            {
+                <li class="nav-item mb-2"><a href="@(childBlock.Url ?? "#")" class="nav-link p-0">@childBlock.Name</a></li>
+            }
+        }
+    </ul>
+</div>
