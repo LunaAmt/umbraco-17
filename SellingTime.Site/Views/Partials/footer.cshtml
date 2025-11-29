@@ -3,9 +3,7 @@
 @using Umbraco.Cms.Web.Common.PublishedModels;
 
 @{
-    var homepage = Umbraco.ContentAtRoot().OfType<Homepage>().FirstOrDefault();
-    var siteSettings = homepage.Children.OfType<SiteSettings>().FirstOrDefault();
-    var footer = siteSettings.Children.OfType<Footer>().FirstOrDefault();
+    var footer = SiteContext.GetFooter();
     if (footer == null) return;
 }
 

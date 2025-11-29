@@ -2,6 +2,14 @@
 @inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage
 @{
     Layout = null;
+
+    var siteSettings = SiteContext.GetSiteSettings();
+    if (siteSettings == null) return;
+
+    var bgImage = siteSettings.BackgroundImage?.Url();
+
+    var headScript = siteSettings.HeadScripts;
+    var bodyScript = siteSettings.BodyScripts;
 }
 
 
@@ -23,10 +31,20 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
     <!-- Core theme JS-->
     <script src="/js/scripts.js"></script>
+
+    @if (!string.IsNullOrEmpty(headScript))
+    {
+        @Html.Raw(headScript)
+    }
 </head>
-<body>
+<body style="--bg-image: url('@bgImage')">
     @await Component.InvokeAsync("Header")
     @RenderBody()
     @await Html.PartialAsync("~/Views/Partials/footer.cshtml")
+
+    @if (!string.IsNullOrEmpty(bodyScript))
+    {
+        @Html.Raw(bodyScript)
+    }
 </body>
 </html>

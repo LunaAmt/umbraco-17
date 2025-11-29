@@ -9,7 +9,7 @@
 <div class="col mb-3">
     @if (!string.IsNullOrWhiteSpace(navElement.Title))
     {
-        <h5>Section</h5>
+        <h5>@navElement.Title</h5>
     }
     <ul class="nav flex-column">
         @if (navElement.ChildLinks != null || navElement.ChildLinks.Any())

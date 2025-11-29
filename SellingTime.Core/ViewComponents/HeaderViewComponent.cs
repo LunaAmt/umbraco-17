@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using SellingTime.Core.Helpers;
 using SellingTime.Core.ViewModels;
 using Umbraco.Cms.Web.Common;
 using Umbraco.Cms.Web.Common.PublishedModels;
@@ -8,29 +9,23 @@ namespace SellingTime.Core.ViewComponents
 {
     public class HeaderViewComponent : ViewComponent
     {
-        private readonly UmbracoHelper _umbracoHelper;
+        private readonly ISiteContextHelper _siteContextHelper;
 
-        public HeaderViewComponent(UmbracoHelper umbracoHelper)
+        public HeaderViewComponent(ISiteContextHelper siteContextHelper)
         {
-            _umbracoHelper = umbracoHelper;
+            _siteContextHelper = siteContextHelper;
         }
 
         public IViewComponentResult Invoke()
         {
-
-            var root = _umbracoHelper.ContentAtRoot()?.FirstOrDefault();
-            if (root == null)
-                return Content("No root content");
-
-            var siteSettings = root.DescendantOfType(SiteSettings.ModelTypeAlias) as SiteSettings;
-            var header = siteSettings?.ChildrenOfType(Header.ModelTypeAlias).FirstOrDefault() as Header;
+            var siteSettings = _siteContextHelper.GetSiteSettings();
+            var header = _siteContextHelper.GetHeader();
 
             if (siteSettings == null || header == null)
                 return Content("Header / SiteSettings not configured");
 
             var vm = new HeaderViewModel(siteSettings, header);
-
-            return View("Header", vm); 
+            return View("Header", vm);
         }
     }
 }
