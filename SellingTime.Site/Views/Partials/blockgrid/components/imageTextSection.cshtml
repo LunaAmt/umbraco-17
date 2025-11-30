@@ -1,0 +1,50 @@
+﻿@using Umbraco.Extensions
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockGridItem>
+
+@{
+    var imageTextSection = (ImageTextSection)Model.Content;
+    if (imageTextSection == null) return;
+
+    var upperHeader = imageTextSection.UpperHeading;
+    var lowerHeader = imageTextSection.LowerHeading;
+
+    var text = imageTextSection.Text;
+
+    var buttonText = imageTextSection.ButtonText;
+    var buttonLink = imageTextSection.ButtonLink;
+
+    var image = imageTextSection.Image;
+    var altText = image?.Value<string>("altText");
+    var fallbackAltText = !string.IsNullOrWhiteSpace(altText) ? altText : image?.Name;
+}
+
+<section class="page-section clearfix">
+    <div class="container">
+        <div class="intro">
+            @if (image != null)
+            {
+                <img class="intro-img img-fluid mb-3 mb-lg-0 rounded" src="@image.Url()" alt="@fallbackAltText" />
+            }
+            <div class="intro-text left-0 text-center bg-faded p-5 rounded">
+                <h2 class="section-heading mb-4">
+                    @if (!string.IsNullOrWhiteSpace(upperHeader))
+                    {
+                        <span class="section-heading-upper">@upperHeader</span>
+                    }
+                    @if (!string.IsNullOrWhiteSpace(lowerHeader))
+                    {
+                        <span class="section-heading-lower">@lowerHeader</span>
+                    }
+                </h2>
+                @if (!string.IsNullOrWhiteSpace(text))
+                {
+                <p class="mb-3">@text</p>
+                }
+                @if (!string.IsNullOrWhiteSpace(buttonText))
+                {
+                    <div class="intro-button mx-auto"><a class="btn btn-primary btn-xl" href="@(!string.IsNullOrEmpty(buttonLink?.Url) ? "#default" : buttonLink)">Visit Us Today!</a></div>
+                }
+            </div>
+        </div>
+    </div>
+</section>
